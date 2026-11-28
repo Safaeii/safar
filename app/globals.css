@@ -55,7 +55,7 @@
 }
 
 /* ================================
-   RESET
+   GLOBAL RESET
 ================================ */
 
 * {
@@ -74,6 +74,10 @@ body {
   min-height: 100vh;
 }
 
+/* ================================
+   FORM ELEMENTS
+================================ */
+
 button,
 input,
 textarea,
@@ -82,7 +86,7 @@ select {
 }
 
 /* ================================
-   ENGLISH TYPOGRAPHY
+   TYPOGRAPHY
 ================================ */
 
 .font-english {
@@ -96,4 +100,22 @@ select {
 ::selection {
   background: var(--color-primary);
   color: white;
+}
+
+/* ================================
+   HERO SLIDER ANIMATION
+================================ */
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 7s ease-out forwards;
 }

@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 
 import Header from "@/components/shared/Header";
+import DestinationsHero from "@/features/destinations/components/DestinationsHero";
 import SearchDestinations from "@/features/destinations/components/SearchDestinations";
 
 import {
@@ -29,24 +30,12 @@ async function DestinationsContent() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-16 lg:px-8">
-      {/* Page Header */}
-      <div className="mb-12">
-        <span className="text-sm font-bold tracking-wide text-accent">
-          SAFAR DESTINATIONS
-        </span>
+    <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-12 lg:px-8">
+      <DestinationsHero />
 
-        <h1 className="mt-3 text-3xl font-extrabold text-primary md:text-5xl">
-          مقصدهای گردشگری
-        </h1>
-
-        <p className="mt-4 max-w-2xl leading-8 text-muted">
-          مقصدهای جذاب ایران رو کشف کن و برای ماجراجویی بعدی خودت برنامه‌ریزی کن.
-        </p>
-      </div>
-
-      {/* Search and Destinations */}
-      <SearchDestinations destinations={validDestinations} />
+      <section id="destinations-list">
+        <SearchDestinations destinations={validDestinations} />
+      </section>
     </main>
   );
 }
