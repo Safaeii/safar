@@ -30,25 +30,29 @@ async function DestinationsContent() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-12 lg:px-8">
-      <DestinationsHero />
+    <main className="min-h-screen flex-1 overflow-hidden bg-[#102D27] px-5 py-12 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl">
 
-      <section id="destinations-list">
-        <SearchDestinations destinations={validDestinations} />
-      </section>
+        <DestinationsHero />
+
+        <section id="destinations-list" className="mt-16">
+          <SearchDestinations destinations={validDestinations} />
+        </section>
+
+      </div>
     </main>
   );
 }
 
 export default function DestinationsPage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#102D27]">
       <Header />
 
       <Suspense
         fallback={
-          <main className="flex-1 px-5 py-20 text-center">
-            <p className="text-muted">
+          <main className="flex-1 bg-[#102D27] px-5 py-20 text-center">
+            <p className="text-white/60">
               در حال دریافت مقصدهای گردشگری...
             </p>
           </main>
@@ -56,6 +60,6 @@ export default function DestinationsPage() {
       >
         <DestinationsContent />
       </Suspense>
-    </>
+    </div>
   );
 }

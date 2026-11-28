@@ -36,6 +36,14 @@ const slides = [
 export default function DestinationsHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
@@ -46,40 +54,45 @@ export default function DestinationsHero() {
     );
   };
 
-  useEffect(() => {
-    const timer = setInterval(nextSlide, 6000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   const slide = slides[currentSlide];
 
   return (
-    <section className="relative mb-14 h-[480px] overflow-hidden rounded-3xl bg-primary md:h-[550px]">
-      {/* Background Image */}
-      <div
-        key={slide.image}
-        className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{
-          backgroundImage: `url("${slide.image}")`,
-        }}
-      />
+    <section className="relative mb-14 h-[420px] overflow-hidden rounded-[2rem] bg-primary shadow-xl md:h-[480px]">
+      {/* Background Images */}
+      {slides.map((item, index) => (
+        <div
+          key={item.title}
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            currentSlide === index ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <div
+            className={`absolute inset-0 bg-cover bg-center ${
+              currentSlide === index ? "animate-hero-zoom" : ""
+            }`}
+            style={{
+              backgroundImage: `url("${item.image}")`,
+            }}
+          />
+        </div>
+      ))}
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/45 to-black/10" />
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/45 to-black/15" />
 
       {/* Content */}
-      <div className="relative z-10 flex h-full items-center px-7 md:px-16">
+      <div className="relative z-10 flex h-full items-center px-6 md:px-16">
         <div className="max-w-2xl text-white">
-          <span className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold tracking-wider backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold tracking-wider text-white backdrop-blur-xl">
+            <span className="h-2 w-2 rounded-full bg-accent" />
             SAFAR DESTINATIONS
           </span>
 
-          <p className="mt-7 text-sm font-medium text-orange-300">
+          <p className="mt-7 text-sm font-semibold text-orange-300">
             {slide.location}
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold leading-relaxed md:text-6xl">
+          <h1 className="mt-3 text-4xl font-extrabold leading-relaxed drop-shadow-lg md:text-6xl">
             {slide.title}
           </h1>
 
@@ -87,15 +100,16 @@ export default function DestinationsHero() {
             {slide.subtitle}
           </h2>
 
-          <p className="mt-5 max-w-xl text-sm leading-8 text-white/80 md:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-8 text-white/85 md:text-base">
             {slide.description}
           </p>
 
           <a
             href="#destinations-list"
-            className="mt-8 inline-flex rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-white transition hover:bg-accent-hover"
+            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-accent-hover"
           >
             کشف مقصدها
+            <span>←</span>
           </a>
         </div>
       </div>
@@ -106,7 +120,7 @@ export default function DestinationsHero() {
           type="button"
           onClick={previousSlide}
           aria-label="اسلاید قبلی"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white hover:text-primary"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-xl text-white backdrop-blur-xl transition hover:bg-white hover:text-primary"
         >
           →
         </button>
@@ -115,7 +129,7 @@ export default function DestinationsHero() {
           type="button"
           onClick={nextSlide}
           aria-label="اسلاید بعدی"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white hover:text-primary"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-xl text-white backdrop-blur-xl transition hover:bg-white hover:text-primary"
         >
           ←
         </button>
@@ -127,10 +141,10 @@ export default function DestinationsHero() {
               type="button"
               onClick={() => setCurrentSlide(index)}
               aria-label={`رفتن به اسلاید ${index + 1}`}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-2 rounded-full transition-all duration-300 ${
                 currentSlide === index
                   ? "w-8 bg-accent"
-                  : "w-2 bg-white/60"
+                  : "w-2 bg-white/60 hover:bg-white"
               }`}
             />
           ))}
