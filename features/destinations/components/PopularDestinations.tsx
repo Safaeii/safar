@@ -11,13 +11,11 @@ import type { DestinationDetails } from "../types/destination";
 export default async function PopularDestinations() {
   const data = await getDestinations();
 
-  // انتخاب ۶ مقصد برتر
   const popularDestinations = data.destinations
     .filter((destination) => destination.name?.trim())
     .toSorted((a, b) => b.rate - a.rate)
     .slice(0, 6);
 
-  // دریافت جزئیات مقصدها
   const details = await Promise.all(
     popularDestinations.map(async (destination) => {
       try {
@@ -37,23 +35,25 @@ export default async function PopularDestinations() {
     <section className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8">
 
       {/* Section Header */}
-      <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="text-sm font-bold tracking-wide text-accent">
-            مجله سفر SAFAR
+          <span className="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-accent">
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            SAFAR DISCOVER
           </span>
 
-          <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">
-            مقصدهایی برای کشف کردن
+          <h2 className="mt-4 text-3xl font-extrabold leading-relaxed text-primary md:text-4xl">
+            مقصدهایی برای
+            <span className="text-accent"> کشف کردن</span>
           </h2>
 
-          <p className="mt-4 max-w-xl leading-8 text-muted">
+          <p className="mt-4 max-w-xl text-sm leading-8 text-muted md:text-base">
             از جاذبه‌های تاریخی تا طبیعت شگفت‌انگیز؛
             مقصد بعدی ماجراجویی خودت رو پیدا کن.
           </p>
         </div>
 
-        <span className="text-sm text-muted">
+        <span className="rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-muted shadow-sm">
           {destinations.length} مقصد منتخب
         </span>
       </div>
@@ -74,7 +74,7 @@ export default async function PopularDestinations() {
               className="block"
             >
               <article
-                className={`group relative min-h-[280px] overflow-hidden rounded-3xl bg-primary ${
+                className={`group relative min-h-[280px] overflow-hidden rounded-[1.75rem] bg-primary shadow-md transition duration-500 hover:-translate-y-1 hover:shadow-xl ${
                   isFeatured
                     ? "sm:col-span-2 sm:row-span-2 lg:min-h-[580px]"
                     : "lg:min-h-[280px]"
@@ -85,19 +85,20 @@ export default async function PopularDestinations() {
                   <img
                     src={image}
                     alt={destination.name}
-                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-dark" />
                 )}
 
                 {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition duration-500 group-hover:from-black/90" />
 
                 {/* Destination Information */}
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
 
-                  <span className="inline-block rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs backdrop-blur-md">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur-xl">
+                    <span className="h-2 w-2 rounded-full bg-accent" />
                     {isFeatured
                       ? "پیشنهاد ویژه Safar"
                       : "مقصد گردشگری"}
@@ -114,7 +115,7 @@ export default async function PopularDestinations() {
                   </h3>
 
                   <div className="mt-3 flex items-center gap-2 text-sm text-white/80">
-                    <span>★</span>
+                    <span className="text-accent">★</span>
                     <span>
                       امتیاز گردشگری:{" "}
                       {destination.rate || "ثبت نشده"}
@@ -128,8 +129,9 @@ export default async function PopularDestinations() {
                       </p>
                     )}
 
-                  <span className="mt-5 inline-block text-sm font-semibold text-orange-300 transition group-hover:translate-x-[-4px]">
-                    مشاهده جزئیات ←
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-300 transition-all duration-300 group-hover:gap-4">
+                    مشاهده جزئیات
+                    <span>←</span>
                   </span>
 
                 </div>

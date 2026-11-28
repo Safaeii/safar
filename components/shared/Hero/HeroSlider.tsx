@@ -69,39 +69,41 @@ export default function HeroSlider() {
         </p>
 
         {/* Search */}
-        <form
-          action="/destinations"
-          method="GET"
-          className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-3 rounded-full border border-white/30 bg-white/20 p-3 shadow-2xl backdrop-blur-xl sm:flex-row"
-        >
-          <div className="flex w-full flex-1 items-center gap-4 px-5">
-            <span className="text-3xl text-white">⌕</span>
 
-            <div className="flex-1 text-right">
-              <label
-                htmlFor="hero-search"
-                className="block text-sm font-bold text-white"
-              >
-                مقصد سفر
-              </label>
+<form
+  action="/destinations"
+  method="GET"
+  className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 rounded-2xl border border-white/30 bg-white/20 p-2 shadow-2xl backdrop-blur-xl sm:mt-12 sm:flex-row sm:gap-3 sm:rounded-full sm:p-3"
+>
+  <div className="flex w-full flex-1 items-center gap-3 px-3 sm:gap-4 sm:px-5">
+    <span className="text-2xl text-white sm:text-3xl">⌕</span>
 
-              <input
-                id="hero-search"
-                type="search"
-                name="q"
-                placeholder="کجا دوست داری سفر کنی؟"
-                className="mt-1 w-full bg-transparent py-2 text-sm text-white outline-none placeholder:text-white/75"
-              />
-            </div>
-          </div>
+    <div className="flex-1 text-right">
+      <label
+        htmlFor="hero-search"
+        className="block text-xs font-bold text-white sm:text-sm"
+      >
+        مقصد سفر
+      </label>
 
-          <button
-            type="submit"
-            className="w-full rounded-full bg-accent px-9 py-5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto"
-          >
-            جستجوی مقصد
-          </button>
-        </form>
+      <input
+        id="hero-search"
+        type="search"
+        name="q"
+        placeholder="کجا دوست داری سفر کنی؟"
+        className="mt-0.5 w-full bg-transparent py-2 text-xs text-white outline-none placeholder:text-white/75 sm:mt-1 sm:text-sm"
+      />
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    className="w-full rounded-xl bg-accent px-6 py-3 text-xs font-extrabold text-white shadow-lg transition hover:bg-accent-hover sm:w-auto sm:rounded-full sm:px-9 sm:py-5 sm:text-sm"
+  >
+    جستجوی مقصد
+  </button>
+</form>
+
 
         {/* Slider Controls */}
         <div className="mt-10 flex items-center justify-center gap-3">
