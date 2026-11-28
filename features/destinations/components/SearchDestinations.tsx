@@ -28,32 +28,34 @@ export default function SearchDestinations({
 }: SearchDestinationsProps) {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-const [sortBy, setSortBy] = useState("default");
-const filteredDestinations = destinations
-  .filter((destination) => {
-    const matchesSearch = destination.name
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
+  const [sortBy, setSortBy] = useState("default");
 
-    const destinationKinds = (destination.kinds || "").split(",");
+  // Filter and sort destinations
+  const filteredDestinations = destinations
+    .filter((destination) => {
+      const matchesSearch = destination.name
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
 
-    const matchesCategory =
-      selectedCategory === "all" ||
-      destinationKinds.includes(selectedCategory);
+      const destinationKinds = (destination.kinds || "").split(",");
 
-    return matchesSearch && matchesCategory;
-  })
-  .toSorted((a, b) => {
-    if (sortBy === "rating") {
-      return Number(b.rate || 0) - Number(a.rate || 0);
-    }
+      const matchesCategory =
+        selectedCategory === "all" ||
+        destinationKinds.includes(selectedCategory);
 
-    if (sortBy === "name") {
-      return a.name.localeCompare(b.name, "fa");
-    }
+      return matchesSearch && matchesCategory;
+    })
+    .toSorted((a, b) => {
+      if (sortBy === "rating") {
+        return Number(b.rate || 0) - Number(a.rate || 0);
+      }
 
-    return 0;
-  });
+      if (sortBy === "name") {
+        return a.name.localeCompare(b.name, "fa");
+      }
+
+      return 0;
+    });
 
   return (
     <section>
@@ -86,10 +88,22 @@ const filteredDestinations = destinations
         ))}
       </div>
 
-      {/* Results Count */}
-      <p className="mb-6 text-sm text-muted">
-        {filteredDestinations.length} مقصد پیدا شد
-      </p>
+      {/* Sort and Results Count */}
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-muted">
+          {filteredDestinations.length} مقصد پیدا شد
+        </p>
+
+        <select
+          value={sortBy}
+          onChange={(event) => setSortBy(event.target.value)}
+          className="rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none focus:border-primary"
+        >
+          <option value="default">ترتیب پیش‌فرض</option>
+          <option value="rating">بالاترین امتیاز</option>
+          <option value="name">مرتب‌سازی بر اساس نام</option>
+        </select>
+      </div>
 
       {/* Destinations Grid */}
       {filteredDestinations.length > 0 ? (
