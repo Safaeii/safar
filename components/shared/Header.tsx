@@ -99,3 +99,12 @@ export default function Header({ transparent = false }: HeaderProps) {
     </header>
   );
 }
+
+
+
+
+
+
+
+
+
