@@ -75,7 +75,31 @@ async function getAttractionDetails(
     return null;
   }
 }
+export async function getAttractionById(
+  xid: string
+): Promise<OpenTripMapAttraction | null> {
+  const apiKey = process.env.OPENTRIPMAP_API_KEY;
 
+  if (!apiKey) {
+    throw new Error("OpenTripMap API Key is missing");
+  }
+
+  const attraction = await getAttractionDetails(xid, apiKey);
+
+  if (!attraction) {
+    return null;
+  }
+
+  if (!attraction.preview?.source && !attraction.image) {
+    const image = await searchWikimediaImage(attraction.name);
+
+    if (image) {
+      attraction.preview = { source: image };
+    }
+  }
+
+  return attraction;
+}
 // دریافت جاذبه‌های تهران
 export async function getAttractions(): Promise<
   OpenTripMapAttraction[]

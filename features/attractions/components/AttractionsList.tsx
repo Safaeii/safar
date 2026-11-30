@@ -4,6 +4,8 @@
 import { useState } from "react";
 import type { OpenTripMapAttraction } from "../types/attraction";
 
+import Link from "next/link";
+
 interface AttractionsListProps {
   attractions: OpenTripMapAttraction[];
 }
@@ -140,16 +142,15 @@ function AttractionsList({ attractions }: AttractionsListProps) {
                     دسته‌بندی این جاذبه:{" "}
                     {item.kinds.replaceAll("_", " ").replaceAll(",", "،")}
                   </p>
-
-                  <button
-                    type="button"
-                    className="mt-6 flex items-center gap-3 text-sm font-bold text-white transition group-hover:text-[#F28C38]"
-                  >
-                    کشف این جاذبه
-                    <span className="transition-transform duration-300 group-hover:-translate-x-2">
-                      ←
-                    </span>
-                  </button>
+<Link
+  href={`/attractions/${item.xid}`}
+  className="mt-6 flex items-center gap-3 text-sm font-bold text-white transition group-hover:text-[#F28C38]"
+>
+  کشف این جاذبه
+  <span className="transition-transform duration-300 group-hover:-translate-x-2">
+    ←
+  </span>
+</Link>
                 </div>
               </article>
             );

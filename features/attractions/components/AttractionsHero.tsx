@@ -1,30 +1,60 @@
 
+import Link from "next/link";
+
 export default function AttractionsHero() {
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] px-6 py-20 text-center shadow-2xl backdrop-blur-2xl sm:px-12 md:py-28">
+    <section className="bg-[#102D27] px-5 pb-16 md:px-10">
 
-      <span className="text-xs font-bold tracking-[0.3em] text-orange-300">
-        SAFAR EXPERIENCES
-      </span>
+      {/* Large Background Image */}
+      <div className="relative mx-auto h-[430px] max-w-7xl overflow-hidden rounded-[2rem] md:h-[580px]">
 
-      <h1 className="mt-5 text-3xl font-extrabold leading-relaxed text-white sm:text-4xl md:text-5xl">
-        ماجراجویی بعدی تو
-        <span className="block text-[#F28C38]">
-          از اینجا شروع می‌شه!
-        </span>
-      </h1>
+        <img
+          src="/images/iran-line-art.png"
+          alt="جاذبه‌های گردشگری ایران"
+          className="h-full w-full object-cover object-center"
+        />
 
-      <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/60 sm:text-base">
-        از جاذبه‌های تاریخی تا طبیعت شگفت‌انگیز ایران،
-        مقصدهای جدید رو کشف کن و تجربه‌ای متفاوت بساز.
-      </p>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#102D27]/30 to-transparent" />
 
-      <button
-        type="button"
-        className="mt-9 rounded-xl bg-[#F28C38] px-8 py-4 text-sm font-bold text-white shadow-lg shadow-orange-900/20 transition duration-300 hover:-translate-y-1 hover:bg-[#DE7624]"
-      >
-        کشف جاذبه‌ها
-      </button>
+      </div>
+
+      {/* Wide Glass Content - Under Image */}
+      <div className="relative z-10 mx-auto -mt-1 max-w-7xl">
+
+        <div
+          dir="rtl"
+          className="flex flex-col items-center justify-between gap-7 rounded-b-3xl rounded-t-xl border border-white/15 bg-white/[0.06] px-6 py-8 text-center shadow-xl backdrop-blur-xl md:flex-row md:px-12 md:py-9 md:text-right"
+        >
+
+          {/* Text */}
+          <div className="max-w-3xl">
+            <span className="text-xs font-semibold text-[#F28C38]">
+              سفر به قلب ایران
+            </span>
+
+            <h1 className="mt-3 text-2xl font-black leading-relaxed text-white md:text-3xl">
+              ماجراجویی بعدی تو از اینجا شروع می‌شه!
+            </h1>
+
+            <p className="mt-3 text-sm leading-8 text-white/65 md:text-base">
+              از جاذبه‌های تاریخی تا طبیعت شگفت‌انگیز ایران،
+              مقصدهای جدید رو کشف کن و تجربه‌ای متفاوت بساز.
+            </p>
+          </div>
+
+          {/* Button */}
+          <Link
+            href="#attractions-list"
+            className="group flex shrink-0 items-center gap-3 rounded-full bg-[#F28C38] px-8 py-4 text-sm font-bold text-white shadow-lg shadow-[#F28C38]/20 transition hover:-translate-y-1 hover:bg-[#ff9b4d]"
+          >
+            کشف جاذبه‌ها
+            <span className="transition-transform group-hover:-translate-x-2">
+              ←
+            </span>
+          </Link>
+
+        </div>
+      </div>
 
     </section>
   );
