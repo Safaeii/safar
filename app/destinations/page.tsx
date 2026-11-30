@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import Header from "@/components/shared/Header";
 import DestinationsHero from "@/features/destinations/components/DestinationsHero";
 import SearchDestinations from "@/features/destinations/components/SearchDestinations";
-
+import Footer from "@/components/shared/Footer";
 import {
   getDestinations,
   getDestinationDetails,
@@ -60,6 +60,7 @@ export default function DestinationsPage() {
       >
         <DestinationsContent />
       </Suspense>
+      <Footer/>
     </div>
   );
 }

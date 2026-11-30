@@ -7,6 +7,8 @@ import AttractionsList from "@/features/attractions/components/AttractionsList";
 
 import { getAttractions } from "@/features/attractions/services/attraction.service";
 
+import Footer from "@/components/shared/Footer";
+
 async function AttractionsContent() {
   const attractions = await getAttractions();
 
@@ -29,6 +31,7 @@ export default function Attractions() {
       >
         <AttractionsContent />
       </Suspense>
+      <Footer/>
     </main>
   );
 }
