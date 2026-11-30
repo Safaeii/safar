@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Safar | سفر
+## 📸 Project Preview
 
-## Getting Started
+### 🏠 Home Page
+![Home Page](public/images/hero-1r.jpg)
 
-First, run the development server:
+### 🏛️ Destinations
+![Destinations](public/images/hero-2r.jpg)
+
+### 🌊 Travel Experience
+![Travel Experience](public/images/hero-3r.jpg)
+یک وب‌سایت گردشگری برای کشف جاذبه‌ها و مقصدهای دیدنی ایران.
+
+## ✨ Features
+
+- نمایش مقصدهای گردشگری
+- جستجو و مشاهده جاذبه‌های گردشگری
+- نمایش اطلاعات جزئی هر جاذبه
+- دریافت اطلاعات از OpenTripMap API
+- جستجوی تصاویر از Wikimedia Commons
+- طراحی ریسپانسیو
+- رابط کاربری فارسی و راست‌چین
+
+## 🛠️ Technologies
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- OpenTripMap API
+- Wikimedia Commons API
+
+## 🚀 Getting Started
+
+ابتدا پروژه را دریافت و وابستگی‌ها را نصب کنید:
+
+```bash
+npm install
+```
+
+سپس فایل `.env.local` را در ریشه پروژه ایجاد کنید:
+
+```env
+OPENTRIPMAP_API_KEY=your_api_key
+```
+
+سرور توسعه را اجرا کنید:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+حالا آدرس زیر را در مرورگر باز کنید:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```text
+app/
+components/
+features/
+  attractions/
+  destinations/
+public/
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🔑 API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+این پروژه برای دریافت اطلاعات جاذبه‌های گردشگری از OpenTripMap استفاده می‌کند.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+برای دریافت API Key به وب‌سایت زیر مراجعه کنید:
 
-## Deploy on Vercel
+https://opentripmap.io/
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+تصاویر تکمیلی نیز از Wikimedia Commons دریافت می‌شوند.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🏗️ Build
+
+برای ساخت نسخه Production:
+
+```bash
+npm run build
+```
+
+برای اجرای نسخه Production:
+
+```bash
+npm run start
+```
+
+## 📌 Project Status
+
+در حال توسعه 🚧
+
+---
+
+**Safar** – Discover the beauty of Iran. 🌍

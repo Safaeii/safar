@@ -8,32 +8,38 @@ export interface HeroSlide {
   image: string;
 }
 
-export const heroSlides: HeroSlide[] = [
+export const heroSlides = [
   {
     id: 1,
-    title: "ماجراجویی بعدی تو",
-    highlight: "از اینجا شروع می‌شود",
+    location: "تخت جمشید",
+    title: "سفر کن،",
+    highlight: "ایران را کشف کن",
     description:
-      "از طبیعت بکر تا شهرهای تاریخی، مقصدهای شگفت‌انگیز ایران را کشف کن.",
-    location: "ایران",
-    image: "/images/hero-iran.jpeg",
+      "از شکوه تاریخ تا زیبایی طبیعت ایران؛ مقصدهای شگفت‌انگیز منتظر تو هستند.",
+    image: "/images/hero-1.jpg",
+    imageOne: "/images/card-1.jpg",
+    imageTwo: "/images/card-2.jpg",
   },
   {
     id: 2,
-    title: "زیبایی را",
-    highlight: "زندگی کن",
+    location: "طبیعت شمال",
+    title: "به دل طبیعت،",
+    highlight: "زندگی را تجربه کن",
     description:
-      "به دل طبیعت بزن و تجربه‌هایی فراموش‌نشدنی برای خودت بساز.",
-    location: "شمال ایران",
-    image: "/images/hero-nature.jpg",
+      "در جاده‌های سرسبز قدم بزن و زیبایی‌های پنهان ایران را کشف کن.",
+    image: "/images/hero-2.jpg",
+    imageOne: "/images/card-3.jpg",
+    imageTwo: "/images/card-4.jpg",
   },
   {
     id: 3,
-    title: "رد پای تاریخ را",
-    highlight: "دنبال کن",
+    location: "جزیره کیش",
+    title: "ماجراجویی کن،",
+    highlight: "خاطره بساز",
     description:
-      "از معماری باشکوه و جاذبه‌های تاریخی ایران دیدن کن.",
-    location: "اصفهان و شیراز",
-    image: "/images/hero-history.jpg",
+      "از سواحل آرام تا مقصدهای دیدنی، تجربه‌ای متفاوت از سفر در انتظار توست.",
+    image: "/images/hero-3.jpg",
+    imageOne: "/images/card-5.jpg",
+    imageTwo: "/images/card-6.jpg",
   },
 ];

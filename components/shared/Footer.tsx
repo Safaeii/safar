@@ -71,7 +71,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-center md:flex-row">
           <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} سفر | تمام حقوق محفوظ است.
+            © ۱۴۰۵ سفر | تمام حقوق محفوظ است.
           </p>
 
           <p className="text-xs text-white/40">
