@@ -1,5 +1,7 @@
 
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import Link from "next/link";
 
 import Header from "@/components/shared/Header";
 import { getAttractionById } from "@/features/attractions/services/attraction.service";
@@ -10,7 +12,7 @@ interface PageProps {
   }>;
 }
 
-export default async function AttractionDetailsPage({
+async function AttractionDetailsContent({
   params,
 }: PageProps) {
   const { xid } = await params;
@@ -217,15 +219,31 @@ export default async function AttractionDetailsPage({
             </h2>
           </div>
 
-          <a
+          <Link
             href="/attractions"
             className="w-fit rounded-2xl border border-white/20 px-7 py-4 text-sm font-bold transition hover:border-[#F28C38] hover:bg-[#F28C38] hover:text-white"
           >
             بازگشت به جاذبه‌ها ←
-          </a>
+          </Link>
 
         </div>
       </section>
     </main>
+  );
+}
+
+export default function AttractionDetailsPage({
+  params,
+}: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#102D27] text-white">
+          <p>در حال دریافت اطلاعات جاذبه...</p>
+        </main>
+      }
+    >
+      <AttractionDetailsContent params={params} />
+    </Suspense>
   );
 }
